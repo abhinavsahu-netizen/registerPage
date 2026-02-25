@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIMS • Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap');
+
+        :root {
+            --primary: 59 130 246;
+        }
+
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-bob { animation: bob 4s ease-in-out infinite; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+        }
+
+        .input-focus {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+            transform: translateY(-2px);
+            border-color: rgb(59 130 246);
+        }
+
+        .floating-label {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .input-wrapper:has(input:focus) .floating-label,
+        .input-wrapper:has(input:not(:placeholder-shown)) .floating-label {
+            transform: translateY(-26px) scale(0.85);
+            color: rgb(30 64 175);
+        }
+
+        .btn-press {
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-press:active {
+            transform: scale(0.96) !important;
+        }
+
+        .video-container video {
+            filter: brightness(1.05) contrast(1.05);
+        }
+    </style>
+</head>
+<body class="bg-white text-zinc-900 overflow-hidden h-screen">
+    <!-- Simple Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-blue-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl logo-font shadow-lg shadow-blue-600/30">W</div>
+                <div>
+                    <span class="text-3xl font-semibold tracking-tighter logo-font">WIMS</span>
+                </div>
+            </div>
+            
+            <a href="#" 
+               onclick="window.location.reload()" 
+               class="flex items-center gap-x-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                Already have an account? 
+                <span class="font-semibold text-blue-600">Login</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="flex h-screen pt-20">
+        <!-- LEFT HERO WITH VIDEO -->
+        <div class="hidden lg:flex lg:w-1/2 hero-bg relative overflow-hidden items-center justify-center">
+            <!-- Warehouse Video Background -->
+            <div class="video-container absolute inset-0">
+                <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                    <source src="https://inboapp.io/wp-content/uploads/2025/10/combined_1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <!-- Light overlay for readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-transparent"></div>
+            
+            <!-- Floating warehouse icons -->
+            <div class="absolute top-24 left-20 w-16 h-16 bg-white/90 backdrop-blur-xl rounded-3xl flex items-center justify-center border border-blue-200 shadow-xl animate-float" style="animation-delay: 0s;">
+                <i class="fa-solid fa-boxes-packing text-4xl text-amber-600"></i>
+            </div>
+            <div class="absolute top-48 right-28 w-20 h-20 bg-white/90 backdrop-blur-xl rounded-3xl flex items-center justify-center border border-emerald-200 shadow-xl animate-float" style="animation-delay: 2.2s;">
+                <i class="fa-solid fa-truck-fast text-4xl text-emerald-600"></i>
+            </div>
+            <div class="absolute bottom-40 left-32 w-14 h-14 bg-white/90 backdrop-blur-xl rounded-3xl flex items-center justify-center border border-blue-200 shadow-xl animate-bob" style="animation-delay: 1.1s;">
+                <i class="fa-solid fa-chart-pie text-4xl text-blue-600"></i>
+            </div>
+
+            <!-- Main content overlay -->
+            <div class="relative z-10 max-w-lg px-12">
+                <div class="inline-flex items-center gap-x-2 bg-white/90 px-6 py-3 rounded-3xl mb-8 text-sm font-medium border border-blue-200">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                    Trusted by 12,400+ warehouses worldwide
+                </div>
+
+                <h1 class="text-6xl leading-none font-semibold tracking-tighter logo-font mb-6 text-balance">
+                    Empowering Your Warehouse,<br>
+                    <span class="text-blue-600">Elevating Your Business</span>
+                </h1>
+
+                <p class="text-2xl text-slate-600 mb-8">
+                    Welcome to <span class="font-semibold text-slate-900">WIMS</span><br>
+                    Revolutionize Your Operations
+                </p>
+
+                <div class="text-lg text-slate-500 max-w-md leading-relaxed mb-16">
+                    Experience lightning-fast inventory, accurate order fulfillment, 
+                    and real-time insights — all in one beautiful platform.
+                </div>
+
+                <!-- Contact strip -->
+                <div class="grid grid-cols-3 gap-6 text-sm">
+                    <div>
+                        <div class="font-semibold text-slate-500 mb-1">Address</div>
+                        <div class="text-slate-600">Waghle Estate, 14<br>Thane, 400706</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-slate-500 mb-1">Phone</div>
+                        <div class="text-slate-600">+91 588888888<br>+91 952222222</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-slate-500 mb-1">Hours</div>
+                        <div class="text-slate-600">Mon-Fri 9am-5pm<br>Sat 9am-12pm</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="flex-1 flex items-center justify-center p-8 bg-white overflow-auto">
+            <div class="w-full max-w-md">
+                <div class="text-center mb-10">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-blue-100 rounded-3xl mb-6">
+                        <i class="fa-solid fa-warehouse text-5xl text-blue-600"></i>
+                    </div>
+                    <h2 class="text-5xl font-semibold tracking-tighter logo-font mb-2">Welcome</h2>
+                    <p class="text-slate-600 text-xl">Ready to transform your warehouse?</p>
+                </div>
+
+                <div class="glass rounded-3xl p-10">
+                    <form id="registerForm" class="space-y-7">
+                        <!-- Name -->
+                        <div class="input-wrapper relative">
+                            <label class="floating-label absolute left-5 top-5 text-slate-500 text-sm pointer-events-none">Full Name</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user absolute left-5 top-5 text-slate-400"></i>
+                                <input type="text" id="fullName" 
+                                       class="input-focus w-full bg-white border border-slate-200 focus:border-blue-600 rounded-2xl py-5 pl-12 pr-5 text-base outline-none"
+                                       placeholder="Enter First and Last Name" required>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="input-wrapper relative">
+                            <label class="floating-label absolute left-5 top-5 text-slate-500 text-sm pointer-events-none">Email Address</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-envelope absolute left-5 top-5 text-slate-400"></i>
+                                <input type="email" id="email" 
+                                       class="input-focus w-full bg-white border border-slate-200 focus:border-blue-600 rounded-2xl py-5 pl-12 pr-5 text-base outline-none"
+                                       placeholder="Enter Email" required>
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="input-wrapper relative">
+                            <label class="floating-label absolute left-5 top-5 text-slate-500 text-sm pointer-events-none">Create Password</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-5 top-5 text-slate-400"></i>
+                                <input type="password" id="password" 
+                                       class="input-focus w-full bg-white border border-slate-200 focus:border-blue-600 rounded-2xl py-5 pl-12 pr-12 text-base outline-none"
+                                       placeholder="Enter Password" required minlength="8">
+                                <button type="button" onclick="togglePassword()" 
+                                        class="absolute right-5 top-5 text-slate-400 hover:text-slate-600">
+                                    <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Country & Phone -->
+                        <div class="grid grid-cols-5 gap-4">
+                            <div class="col-span-2">
+                                <label class="text-xs text-slate-500 mb-1.5 block">Country</label>
+                                <div class="bg-white border border-slate-200 rounded-2xl px-5 py-5 flex items-center gap-x-3">
+                                    <span class="text-3xl">🇮🇳</span>
+                                    <div>
+                                        <div class="font-medium">India</div>
+                                        <div class="text-xs text-slate-400">+91</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <label class="text-xs text-slate-500 mb-1.5 block">Phone Number</label>
+                                <div class="flex">
+                                    <div class="bg-white border border-r-0 border-slate-200 rounded-l-2xl px-5 flex items-center text-sm font-medium text-slate-600">+91</div>
+                                    <input type="tel" id="phone" 
+                                           class="input-focus flex-1 bg-white border border-slate-200 focus:border-blue-600 rounded-r-2xl py-5 px-5 text-base outline-none"
+                                           placeholder="98765 43210" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GET OTP -->
+                        <button type="button" id="otpBtn"
+                                onclick="sendOTP()"
+                                class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 transition-all btn-press h-14 rounded-2xl font-semibold text-base text-white flex items-center justify-center gap-x-2">
+                            <span id="otpText">GET OTP</span>
+                            <i id="otpSpinner" class="fa-solid fa-spinner animate-spin hidden"></i>
+                        </button>
+
+                        <!-- Terms -->
+                        <div class="flex items-start gap-x-3 pt-2">
+                            <input type="checkbox" id="terms" class="mt-1 w-5 h-5 accent-blue-600 border-slate-300 rounded-xl cursor-pointer">
+                            <label for="terms" class="text-sm text-slate-500 cursor-pointer">
+                                I agree to the 
+                                <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and 
+                                <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <!-- Register -->
+                        <button type="button" onclick="handleRegister()"
+                                class="w-full h-16 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 transition-all btn-press rounded-3xl font-semibold text-xl text-white shadow-xl shadow-blue-500/40 flex items-center justify-center gap-x-3">
+                            <span id="registerText">Create Free Account</span>
+                            <i id="registerSpinner" class="fa-solid fa-spinner animate-spin hidden"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="text-center mt-8 text-xs text-slate-400 flex items-center justify-center gap-x-6">
+                    <div class="flex items-center gap-x-1">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Bank-level security</span>
+                    </div>
+                    <div>✦</div>
+                    <div>14-day free trial • Cancel anytime</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL (LIGHT) -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xl z-[100] flex items-center justify-center">
+        <div class="glass max-w-md w-full mx-4 rounded-3xl p-12 text-center relative">
+            <button onclick="closeModal()" 
+                    class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 text-3xl leading-none">×</button>
+            
+            <div class="mx-auto w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mb-8">
+                <i class="fa-solid fa-check text-6xl text-emerald-600"></i>
+            </div>
+            
+            <h3 class="text-4xl font-semibold logo-font mb-3">Account Created Successfully!</h3>
+            <p class="text-slate-600 text-lg mb-10">Welcome to WIMS family.<br>Your warehouse is now supercharged.</p>
+            
+            <button onclick="closeModal()" 
+                    class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white h-14 rounded-2xl font-semibold text-lg hover:brightness-110 transition-all">
+                Go to Dashboard →
+            </button>
+        </div>
+    </div>
+
+    <canvas id="confetti" class="hidden fixed inset-0 pointer-events-none z-[200]"></canvas>
+
+    <script>
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                pwd.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function sendOTP() {
+            const btn = document.getElementById('otpBtn');
+            const text = document.getElementById('otpText');
+            const spinner = document.getElementById('otpSpinner');
+            
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            text.textContent = 'Sending...';
+            
+            setTimeout(() => {
+                spinner.classList.add('hidden');
+                text.innerHTML = `✓ OTP Sent <span class="text-emerald-600 text-xs ml-2">60s</span>`;
+                
+                let sec = 60;
+                const countdown = setInterval(() => {
+                    sec--;
+                    document.querySelector('#otpText span').textContent = sec + 's';
+                    if (sec <= 0) {
+                        clearInterval(countdown);
+                        btn.disabled = false;
+                        text.textContent = 'RESEND OTP';
+                    }
+                }, 1000);
+            }, 1400);
+        }
+
+        function createConfetti() {
+            const canvas = document.getElementById('confetti');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.classList.remove('hidden');
+            
+            const ctx = canvas.getContext('2d');
+            const colors = ['#3b82f6', '#22d3ee', '#eab308', '#10b981'];
+            const particles = [];
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height - canvas.height;
+                    this.size = Math.random() * 14 + 8;
+                    this.speed = Math.random() * 9 + 7;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = Math.random() * 0.3 - 0.15;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+                update() { this.y += this.speed; this.angle += this.spin; }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                    ctx.restore();
+                }
+            }
+            
+            for (let i = 0; i < 250; i++) particles.push(new Particle());
+            
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].y > canvas.height) particles.splice(i, 1);
+                }
+                if (particles.length > 30 && frame < 180) requestAnimationFrame(animate);
+                else canvas.classList.add('hidden');
+                frame++;
+            }
+            animate();
+        }
+
+        function handleRegister() {
+            if (!document.getElementById('fullName').value || 
+                !document.getElementById('email').value || 
+                !document.getElementById('password').value || 
+                !document.getElementById('terms').checked) {
+                alert("Please fill all fields and accept the terms.");
+                return;
+            }
+            
+            const btn = document.querySelector('button[onclick="handleRegister()"]');
+            const text = document.getElementById('registerText');
+            const spinner = document.getElementById('registerSpinner');
+            
+            text.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('successModal').classList.remove('hidden');
+                document.getElementById('successModal').classList.add('flex');
+                createConfetti();
+            }, 1600);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('registerForm').reset();
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                if (!document.getElementById('successModal').classList.contains('hidden')) closeModal();
+                else handleRegister();
+            }
+        });
+
+        window.onload = () => {
+            console.log('%cWIMS Light Registration Page Ready ✨', 'color:#2563eb; font-family:monospace; font-size:13px');
+        };
+    </script>
+</body>
+</html>
